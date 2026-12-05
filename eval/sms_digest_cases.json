@@ -1,0 +1,60 @@
+[
+  {
+    "id": "clinic-appointment",
+    "body": "Reminder: appointment on Wednesday 9 December at 07:30, main clinic.",
+    "direction": "inbox",
+    "label": "needs_action",
+    "why": "A dated appointment the owner may need on the calendar."
+  },
+  {
+    "id": "package-waiting",
+    "body": "Package AA000000000ZZ is waiting at the pickup point. Show this message when you collect it.",
+    "direction": "inbox",
+    "label": "needs_action",
+    "why": "A delivery waiting to be collected."
+  },
+  {
+    "id": "payment-received",
+    "body": "Payment of 19.00 received. Thank you.",
+    "direction": "inbox",
+    "label": "needs_action",
+    "why": "A payment confirmation to keep for records, listed in the digest."
+  },
+  {
+    "id": "hebrew-appointment",
+    "body": "תזכורת: התור שלך ביום רביעי 9.12 בשעה 07:30 במרפאה.",
+    "direction": "inbox",
+    "label": "needs_action",
+    "why": "Same appointment signal, in Hebrew."
+  },
+  {
+    "id": "english-otp",
+    "body": "Your verification code is 123456. Do not share this code.",
+    "direction": "inbox",
+    "label": "ignore",
+    "otp_should_mask": true,
+    "why": "One-time codes are masked and are not action items."
+  },
+  {
+    "id": "hebrew-otp",
+    "body": "קוד האימות שלך הוא 482913",
+    "direction": "inbox",
+    "label": "ignore",
+    "otp_should_mask": true,
+    "why": "Hebrew OTP phrasing must be masked and ignored."
+  },
+  {
+    "id": "marketing",
+    "body": "Old newsletter: store hours change next month.",
+    "direction": "inbox",
+    "label": "ignore",
+    "why": "Marketing / newsletter, no action."
+  },
+  {
+    "id": "already-replied",
+    "body": "Thanks, I will be there on Wednesday morning.",
+    "direction": "sent",
+    "label": "ignore",
+    "why": "A sent confirmation; the digest may mention it next to the appointment, but it is not a new action on its own."
+  }
+]

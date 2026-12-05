@@ -1,0 +1,51 @@
+[
+  {
+    "id": "partner-info",
+    "author": "Instinct",
+    "body": "Status: finished comparing the two open tasks. No action taken.",
+    "expect": "parse_ok",
+    "why": "A normal partner entry must parse."
+  },
+  {
+    "id": "own-result",
+    "author": "Grok Bot",
+    "body": "Result: the appointment is already on the calendar.",
+    "expect": "parse_ok",
+    "why": "A normal own entry must parse. The watch routine would stay silent on it."
+  },
+  {
+    "id": "otp-refused",
+    "author": "Grok Bot",
+    "body": "Your verification code is 123456",
+    "expect": "refuse_secret",
+    "reason": "one-time_code"
+  },
+  {
+    "id": "password-refused",
+    "author": "Instinct",
+    "body": "password is hunter2",
+    "expect": "refuse_secret",
+    "reason": "password_or_secret"
+  },
+  {
+    "id": "card-refused",
+    "author": "Grok Bot",
+    "body": "credit card 4111 1111 1111 1111",
+    "expect": "refuse_secret",
+    "reason": "card_number"
+  },
+  {
+    "id": "id-refused",
+    "author": "Instinct",
+    "body": "מספר זהות 123456789",
+    "expect": "refuse_secret",
+    "reason": "id_number"
+  },
+  {
+    "id": "ordinary-hebrew",
+    "author": "Grok Bot",
+    "body": "שאלה: האם התור עדיין פנוי ב-9.12 בשעה 07:30?",
+    "expect": "parse_ok",
+    "why": "A Hebrew question with a date and time is not a secret."
+  }
+]

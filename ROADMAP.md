@@ -10,7 +10,7 @@ Done
 Next
 - [ ] Add a calls-log digest (call history XML) next to the SMS digest
 - [ ] More Hebrew sample messages: banks, couriers, kindergarten and school apps
-- [ ] A tiny eval set: synthetic SMS bodies labeled "needs action / ignore", to measure digest quality across Grok models
+- [x] A tiny eval set: synthetic SMS bodies labeled "needs action / ignore" (see eval/; a smoke baseline, not yet a cross-model benchmark)
 - [ ] Optional on-device Whisper size choice for low-RAM machines
 - [ ] Simulated-call transcript examples for Hebrew Grok Voice quality notes
 

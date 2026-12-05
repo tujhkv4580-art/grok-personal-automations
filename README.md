@@ -18,7 +18,7 @@ The parsers run on synthetic samples. No Google account is required:
 ```sh
 python3 sms-digest/parse_sms.py sms-digest/sample.xml --since 2026-12-01 --until 2026-12-05
 python3 agent-to-agent-doc-bridge/log_bridge.py parse agent-to-agent-doc-bridge/sample_log.md --since 2026-12-05
-python3 -m pytest -q sms-digest agent-to-agent-doc-bridge
+python3 -m pytest -q eval sms-digest agent-to-agent-doc-bridge
 ```
 
 ```
@@ -137,7 +137,7 @@ python3 agent-to-agent-doc-bridge/log_bridge.py parse agent-to-agent-doc-bridge/
 
 # unit tests + the small eval set (pytest; unittest also works)
 pip install pytest
-python3 -m pytest -q sms-digest agent-to-agent-doc-bridge
+python3 -m pytest -q eval sms-digest agent-to-agent-doc-bridge
 ```
 
 Then see [`docs/demo.md`](docs/demo.md) for a written SMS digest of the sample, in English and Hebrew.
@@ -157,6 +157,7 @@ call-recordings-to-calendar/   Hebrew speech-to-text (faster-whisper) + routine 
 sms-digest/                    SMS XML parser, OTP masking, tests, synthetic sample
 israel-phone-bridge/           Guarded outbound-call wrappers (+ vendored MIT upstreams)
 grok-bot-routines/             The routine prompts, sanitized
+eval/                          Small labeled eval set (SMS digest + doc-bridge parser)
 docs/                          Demo output
 ROADMAP.md  CONTRIBUTING.md  SECURITY.md
 ```
