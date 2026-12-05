@@ -68,6 +68,11 @@ Then see [`docs/demo.md`](docs/demo.md) for what the Grok Bot digest looks like 
 
 To run the real thing you need Grok Bot with a Google Drive connector, the phone apps [SMS Backup & Restore](https://www.syncstech.com/) and [FolderSync](https://www.tacit.dk/foldersync/), and the routine prompts from [`grok-bot-routines/`](grok-bot-routines/).
 
+## Related projects
+
+- **[android-agent-bridge](https://github.com/tujhkv4580-art/android-agent-bridge)**: the next step after the SMS digest. SMS reaches the bot in real time, and the bot can act inside allowlisted phone apps, with on-phone approval for anything that changes state *(early scaffold)*.
+- **[hebrew-agent-toolkit](https://github.com/tujhkv4580-art/hebrew-agent-toolkit)**: the OTP masking, Israeli phone and Hebrew date helpers as a small tested Python package.
+
 ## Repository map
 
 ```
