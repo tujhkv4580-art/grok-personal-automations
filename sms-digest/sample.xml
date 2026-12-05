@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<!-- Synthetic sample for tests. All names, numbers and messages are fake. -->
+<smses count="6" backup_set="sample" backup_date="1796464800000">
+  <sms protocol="0" address="+15555550199" date="1795158000000" type="1" body="Old newsletter: store hours change next month." readable_date="20 Nov 2026 09:00:00" contact_name="Shop" />
+  <sms protocol="0" address="+15555550100" date="1796105700000" type="1" body="Reminder: appointment on Wednesday 9 December at 07:30, main clinic." readable_date="1 Dec 2026 08:15:00" contact_name="Clinic" />
+  <sms protocol="0" address="+15555550101" date="1796143200000" type="1" body="Your verification code is 123456. Do not share this code." readable_date="1 Dec 2026 18:40:00" contact_name="Portal" />
+  <sms protocol="0" address="+15555550100" date="1796195100000" type="2" body="Thanks, I will be there on Wednesday morning." readable_date="2 Dec 2026 09:05:00" contact_name="Clinic" />
+  <sms protocol="0" address="+15555550102" date="1796300520000" type="1" body="Package AA000000000ZZ is waiting at the pickup point. Show this message when you collect it." readable_date="3 Dec 2026 14:22:00" contact_name="Courier" />
+  <sms protocol="0" address="+15555550103" date="1796363700000" type="1" body="Payment of 19.00 received. Thank you." readable_date="4 Dec 2026 07:55:00" contact_name="Payments" />
+</smses>

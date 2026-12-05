@@ -1,0 +1,23 @@
+# Secrets and local runtime — never commit these
+.env
+.env.*
+!.env.example
+.bridge_key
+*.pem
+*.key
+
+# Dependencies and models
+**/node_modules/
+**/venv/
+**/models/
+**/.wrangler/
+**/.dev.vars
+
+# Runtime output
+run/
+calls/
+cloudflared
+*.log
+*.pyc
+**/__pycache__/
+.DS_Store
