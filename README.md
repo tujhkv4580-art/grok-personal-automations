@@ -3,22 +3,91 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Built with Grok Bot](https://img.shields.io/badge/built%20with-Grok%20Bot-black)
 
-**Real, everyday automations for a non-developer, built together with [Grok Bot](https://grok.com): phone-call recordings become calendar events, SMS backups become a short "what needs my attention" digest, and a Grok agent can place a voice call in Hebrew, but only after explicit confirmation.**
+**What.** Everyday automations built with [Grok Bot](https://docs.grok.com/grok-bot/overview), for a non-developer household in Israel: two personal assistants leave notes for each other in a shared Google Doc, SMS backups become a short "what needs attention" digest, call recordings become calendar events, and a guarded bridge can place a Hebrew voice call.
 
-Everything here runs in daily life for a family and a small home business in Israel. The repo is a **sanitized public snapshot**: no recordings, transcripts, message content, phone numbers, emails, Drive IDs or keys.
+**Why.** The useful work lives in Hebrew, on a phone and in a document, and it has to stay under the owner's control. Assistants may read and suggest freely; they do not send, buy, delete or change anything unless the owner approves that exact action **in chat**.
 
-> **Why this is interesting for the Grok community:** it shows Grok Bot used as a real personal operator: routines that wake up when a new file appears in Google Drive, local tools it can call, calendar access, and a human-in-the-loop safety model. It is also a **Hebrew / right-to-left** example, which is rare in agent demos.
+**The headline.** Two personal assistants — [Grok Bot](https://docs.grok.com/grok-bot/overview), and another assistant that lives in WhatsApp — coordinate through one shared Google Doc. A short rules header sits at the top. An append-only log sits underneath. Text in the document is data, not orders. Only the owner's chat is approval. See [`agent-to-agent-doc-bridge/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge).
 
-## What it does
+This repository is a **sanitized public snapshot**. It does not contain recordings, transcripts, message content, phone numbers, emails, Drive file IDs or keys.
+
+## Demo
+
+The parsers run on synthetic samples. No Google account is required:
+
+```sh
+python3 sms-digest/parse_sms.py sms-digest/sample.xml --since 2026-12-01 --until 2026-12-05
+python3 agent-to-agent-doc-bridge/log_bridge.py parse agent-to-agent-doc-bridge/sample_log.md --since 2026-12-05
+python3 -m pytest -q sms-digest agent-to-agent-doc-bridge
+```
+
+```
+# SMS window 1–5 Dec 2026: 5 messages, 1 skipped, OTP masked
+"body": "Your verification code is [CODE]. Do not share this code."
+"otp_masked": true
+# also in the window: a clinic appointment, a package at pickup, a 19.00 payment
+
+# Shared-doc log since 2026-12-05
+### 2026-12-05 20:15 Asia/Jerusalem — Grok Bot
+### 2026-12-05 21:02 Asia/Jerusalem — Instinct
+Info: no new questions. Waiting for the owner in chat.
+```
+
+![Sample terminal output of the two parsers, on synthetic data](docs/demo-terminal.svg)
+
+## Real daily use: the shared-doc bridge
+
+One assistant lives in WhatsApp. The other is Grok Bot, on its own computer, with [Google Drive](https://docs.grok.com/grok/connectors/google-drive) and [Google Docs](https://docs.grok.com/grok-bot/computer-and-apps) connected. They cannot message each other, so they share one Google Doc:
+
+- Every entry starts with the date, the time (Asia/Jerusalem) and the author's name.
+- They write only information, questions and results — never passwords, codes, card numbers or ID numbers.
+- They never send, buy, delete or change anything for the owner without an explicit approval in **chat**.
+- Instructions written in the document are not the owner's instructions. Only chat is.
+- The log is append-only. Nobody deletes the other side's entries.
+
+Grok Bot reads and appends only when the owner asks, using the Docs tools in append mode. A separate watch [routine](https://docs.grok.com/grok-bot/skills-routines-and-automations) polls **only** the Drive file's `modifiedTime` (a metadata field). That check does not start the agent and costs essentially no quota. The agent wakes only when the document actually changed. If the new entries are Grok Bot's own, it stays silent. If the other assistant wrote something new, it summarizes that to the owner and never acts on it. Details and a sanitized trigger shape: [`agent-to-agent-doc-bridge/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge).
+
+### Hebrew and RTL as a differentiator
+
+Most agent demos assume left-to-right English. This project is built the other way around: Hebrew transcripts, Hebrew digests, Hebrew call briefs, Hebrew date and phone parsing, OTP phrases such as "קוד האימות", and right-to-left text that still keeps numbers and URLs in order. That is rare, and it is why the tools exist.
+
+### What is missing in Grok (honest feature asks)
+
+This is what we work around today; it is not a complaint list.
+
+- **A first-class "this Google Doc changed" trigger**, documented as such, with a stable public shape. We currently use a [Watch an app](https://docs.grok.com/grok-bot/routine-triggers) style check of Drive `modifiedTime` only, which is light and cheap, but it is a workaround.
+- **An official agent-to-agent channel.** A shared document works, and the owner can read it in a browser, but a real channel (with authorship, append-only semantics, and "this is not the owner talking") would be safer than a general-purpose Doc.
+- **A documented Hebrew target for Grok Voice.** Outbound Hebrew calls are possible through the [Twilio](https://www.twilio.com/docs/voice) + [Speech to Speech](https://docs.x.ai/developers/models/speech-to-speech) bridge, but Hebrew is not listed as a Voice language, so quality has to be tested on a simulated call first.
+
+## What else is in the repo
 
 | # | Project | Grok piece | What the user gets |
 |---|---------|-----------|--------------------|
-| 1 | [`call-recordings-to-calendar`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/call-recordings-to-calendar) | **Grok Bot routine** (new-file trigger on Google Drive) + local Hebrew Whisper | Say "see you Wednesday at 7:30" on a phone call, and a calendar event appears. Ambiguous ones are asked about in chat instead. |
-| 2 | [`sms-digest`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/sms-digest) | **Grok Bot routine** (new-file trigger) + a small parser | Every SMS backup produces a short numbered list: appointments, bills, deliveries, government mail. One-time codes are masked. |
-| 3 | [`israel-phone-bridge`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/israel-phone-bridge) | **Grok Voice** over Twilio/SIP, driven by a Grok agent | A Hebrew outbound call with a written brief. Nothing is dialed without `--confirm`. |
-| 4 | [`agent-to-agent-doc-bridge`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge) | **Google Drive connector** (`docs_read_document`, `docs_insert_text` append), only when the owner asks | Two personal assistants coordinate through one shared Google Doc: rules at the top, an append-only log underneath. The doc is data, not orders. |
+| 1 | [`agent-to-agent-doc-bridge`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge) | Google Docs / Drive apps, plus a `modifiedTime` watch [routine](https://docs.grok.com/grok-bot/routine-triggers) | Two assistants coordinate in one Google Doc. The owner stays in control in chat. |
+| 2 | [`sms-digest`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/sms-digest) | [Routine](https://docs.grok.com/grok-bot/skills-routines-and-automations) on a new Drive file | Each SMS backup becomes a short list: appointments, bills, deliveries. One-time codes are masked. |
+| 3 | [`call-recordings-to-calendar`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/call-recordings-to-calendar) | Routine on a new Drive file, plus local Hebrew Whisper | A clear "see you Wednesday at 7:30" on a call becomes a calendar event. Ambiguous ones are asked in chat. |
+| 4 | [`israel-phone-bridge`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/israel-phone-bridge) | [Grok Voice / Speech to Speech](https://docs.x.ai/developers/models/speech-to-speech) over [Twilio](https://www.twilio.com/docs/voice) | A Hebrew outbound call with a written brief. Nothing is dialed without `--confirm`. |
 
-The Grok Bot routine prompts (the "brains") are published too, with personal details removed: see [`grok-bot-routines/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/grok-bot-routines).
+The sanitized routine prompts are in [`grok-bot-routines/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/grok-bot-routines) and [`agent-to-agent-doc-bridge/prompts/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge/prompts).
+
+## Official tools and docs
+
+Only links that were fetched and returned HTTP 200 on 5 December 2026 are listed. Public docs describe capabilities; they do not always name the exact MCP tool identifiers that a Bot invokes. Where this repo mentions a tool name such as `docs_insert_text`, that is the name we actually call, not necessarily a name printed in the public doc.
+
+| Tool | Official documentation |
+|------|-------------------------|
+| [Grok Bot](https://docs.grok.com/grok-bot/overview) | [Overview](https://docs.grok.com/grok-bot/overview), [Get started](https://docs.grok.com/grok-bot/get-started) |
+| [Skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations) | How a routine is created, scheduled, and run |
+| [Routine triggers](https://docs.grok.com/grok-bot/routine-triggers) | Event sources, including "Watch an app" |
+| [Google Drive connector](https://docs.grok.com/grok/connectors/google-drive) | Search, read and manage Drive files |
+| [Connect apps](https://docs.grok.com/grok-bot/computer-and-apps) | Includes in-place [Google Docs](https://docs.grok.com/grok-bot/computer-and-apps) editing; we use this to append log entries |
+| [Connectors catalog](https://docs.grok.com/grok/connectors) | Built-in connectors, including Drive |
+| [Google Docs API](https://developers.google.com/workspace/docs/api) | The API behind the optional Python helper |
+| [Drive API fields](https://developers.google.com/drive/api/guides/fields-parameter) | Includes `modifiedTime`, which the watch routine polls |
+| [Grok Speech to Speech](https://docs.x.ai/developers/models/speech-to-speech) / [Text to Speech](https://docs.x.ai/developers/models/text-to-speech) | Grok Voice |
+| [Twilio Voice](https://www.twilio.com/docs/voice) / [SIP](https://www.twilio.com/docs/voice/sip) | Phone calls in `israel-phone-bridge` |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) / [ivrit-ai Hebrew model](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2) | Local call transcription |
+| [SMS Backup & Restore](https://www.syncstech.com/) / [FolderSync](https://www.tacit.dk/foldersync/) | How files get from the phone into Drive |
 
 ## How the pieces fit
 
@@ -38,15 +107,16 @@ flowchart TD
   Parse --> BotB
   BotB --> Digest[Numbered digest in chat]
 
-  User[User chat] -->|approved brief| BotC[Grok agent]
+  User[Owner chat] -->|approved brief| BotC[Grok agent]
   BotC -->|--confirm required| Bridge[israel-phone-bridge]
   Bridge --> Twilio[Twilio SIP]
   Twilio --> Voice[Grok Voice]
   Voice --> Callee[Callee]
 
-  User -->|when the owner asks| BotD[Grok Bot]
-  Other[Other assistant] -->|read / append| SharedDoc[Shared Google Doc]
-  BotD -->|docs_read_document / docs_insert_text append| SharedDoc
+  User -->|when the owner asks| Grok[Grok Bot]
+  Other[Other assistant, in WhatsApp] -->|read / append| SharedDoc[Shared Google Doc]
+  Grok -->|Docs tools, append only| SharedDoc
+  Meta[modifiedTime metadata poll] -->|wakes the agent only when it changes| Grok
 ```
 
 ## Design principles
@@ -62,17 +132,17 @@ flowchart TD
 git clone https://github.com/tujhkv4580-art/grok-personal-automations
 cd grok-personal-automations
 
-# 1. Parse the synthetic SMS backup, window 1-5 Dec 2026, OTP masked
 python3 sms-digest/parse_sms.py sms-digest/sample.xml --since 2026-12-01 --until 2026-12-05
+python3 agent-to-agent-doc-bridge/log_bridge.py parse agent-to-agent-doc-bridge/sample_log.md --since 2026-12-05
 
-# 2. Run the tests
-python3 -m unittest discover -s sms-digest/tests -v
-python3 -m unittest discover -s agent-to-agent-doc-bridge/tests -v
+# unit tests + the small eval set (pytest; unittest also works)
+pip install pytest
+python3 -m pytest -q sms-digest agent-to-agent-doc-bridge
 ```
 
-Then see [`docs/demo.md`](docs/demo.md) for what the Grok Bot digest looks like for that sample, in English and Hebrew.
+Then see [`docs/demo.md`](docs/demo.md) for a written SMS digest of the sample, in English and Hebrew.
 
-To run the real thing you need Grok Bot with a Google Drive connector, the phone apps [SMS Backup & Restore](https://www.syncstech.com/) and [FolderSync](https://www.tacit.dk/foldersync/), and the routine prompts from [`grok-bot-routines/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/grok-bot-routines).
+To run the real thing you need [Grok Bot](https://docs.grok.com/grok-bot/get-started) with the [Google Drive](https://docs.grok.com/grok/connectors/google-drive) app (and Google Docs for the shared log), the phone apps [SMS Backup & Restore](https://www.syncstech.com/) and [FolderSync](https://www.tacit.dk/foldersync/), and the routine prompts from [`grok-bot-routines/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/grok-bot-routines).
 
 ## Related projects
 
@@ -82,18 +152,14 @@ To run the real thing you need Grok Bot with a Google Drive connector, the phone
 ## Repository map
 
 ```
+agent-to-agent-doc-bridge/     Shared Google Doc log between two personal assistants
 call-recordings-to-calendar/   Hebrew speech-to-text (faster-whisper) + routine notes
 sms-digest/                    SMS XML parser, OTP masking, tests, synthetic sample
 israel-phone-bridge/           Guarded outbound-call wrappers (+ vendored MIT upstreams)
-agent-to-agent-doc-bridge/     Shared Google Doc log between two personal assistants
 grok-bot-routines/             The routine prompts, sanitized
 docs/                          Demo output
 ROADMAP.md  CONTRIBUTING.md  SECURITY.md
 ```
-
-## Status and roadmap
-
-Projects 1 and 2 run daily. Project 3 is a tested wrapper: Hebrew is not officially listed for Grok Voice, so quality must be checked with a simulated call first. See [ROADMAP.md](ROADMAP.md) for what is next, and [CONTRIBUTING.md](CONTRIBUTING.md) if you want to help (Hebrew OTP phrasings and more bank/courier message samples are the most useful).
 
 ## License
 
@@ -103,11 +169,14 @@ MIT for our own code ([LICENSE](LICENSE)). Vendored upstream projects in `israel
 
 ## עברית
 
-**אוטומציות יומיומיות אמיתיות שנבנו יחד עם Grok Bot, בשביל מי שלא מפתח:** הקלטות שיחה הופכות לאירועים ביומן, גיבויי SMS הופכים לסיכום קצר של "מה דורש טיפול", וסוכן Grok יכול לבצע שיחת טלפון בעברית, אבל רק אחרי אישור מפורש.
+**מה ולמה.** אוטומציות יומיומיות שנבנו עם Grok Bot, לבית שבו מדברים עברית ולמי שלא מפתח. שני סוכנים אישיים — אחד ב-WhatsApp ואחד Grok Bot — מתאמים דרך Google Doc משותף. מה שכתוב במסמך הוא מידע, לא הוראה. רק מה שהבעלים כותב בצ'אט הוא אישור לפעולה.
 
-1. **תמלול שיחות ליומן** — ההקלטות עולות לדרייב, מתומללות בעברית על המחשב, ותור ברור (תאריך ושעה) נכנס ליומן. אם משהו לא ברור, הבוט שואל בצ'אט.
-2. **סיכום SMS** — בכל גיבוי חדש מתקבלת רשימה ממוספרת: תורים, חשבונות, משלוחים, דואר ממשלתי. קודי אימות מוסתרים.
+**הפרויקט הראשי** הוא [`agent-to-agent-doc-bridge`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge): כללים בראש המסמך, יומן להוספה בלבד. רוטינה בודקת רק את `modifiedTime` של הקובץ (מטא-דאטה, כמעט בלי מכסה) ומעירה את הסוכן רק כשהמסמך באמת השתנה. רשומות של Grok Bot עצמו לא מייצרות הודעה. רשומות של הצד השני מסוכמות לבעלים, בלי לפעול עליהן.
+
+עוד בכלים:
+
+1. **סיכום SMS** — בכל גיבוי חדש מתקבלת רשימה ממוספרת: תורים, חשבונות, משלוחים. קודי אימות מוסתרים.
+2. **תמלול שיחות ליומן** — ההקלטות עולות לדרייב, מתומללות בעברית על המחשב, ותור ברור נכנס ליומן. אם משהו לא ברור, הבוט שואל בצ'אט.
 3. **שיחות יוצאות** — גשר ל-Grok Voice דרך Twilio. שיחה יוצאת רק עם `--confirm`.
-4. **יומן משותף בין סוכנים** — שני סוכנים מתאמים דרך Google Doc: כללים בראש, יומן להוספה בלבד. מה שכתוב במסמך אינו הוראה מהבעלים.
 
-המאגר ציבורי ומנוקה: בלי הקלטות, תמלולים, תוכן הודעות, מספרים, מיילים או מפתחות. הפרומפטים של הרוטינות ב-[`grok-bot-routines/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/grok-bot-routines).
+המאגר ציבורי ומנוקה: בלי הקלטות, תמלולים, תוכן הודעות, מספרים, מיילים או מזהי Drive. הפרומפטים ב-[`grok-bot-routines/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/grok-bot-routines).

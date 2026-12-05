@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420" role="img" aria-label="Sample runs of the SMS digest parser and the shared-doc log parser">
+  <rect width="820" height="420" rx="10" fill="#0f1419"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="90" y="22" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">demo — synthetic samples only</text>
+  <text x="16" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+    <tspan x="16" dy="0" fill="#3fb950">$</tspan>
+    <tspan fill="#c9d1d9"> python3 sms-digest/parse_sms.py sms-digest/sample.xml --since 2026-12-01</tspan>
+    <tspan x="16" dy="18" fill="#8b949e">5 messages in window, 1 skipped. OTP masked:</tspan>
+    <tspan x="16" dy="18" fill="#c9d1d9">  "body": "Your verification code is [CODE]. Do not share this code."</tspan>
+    <tspan x="16" dy="18" fill="#c9d1d9">  "otp_masked": true</tspan>
+    <tspan x="16" dy="18" fill="#8b949e">Also in the window: clinic appointment, a package at pickup, a 19.00 payment.</tspan>
+    <tspan x="16" dy="28" fill="#3fb950">$</tspan>
+    <tspan fill="#c9d1d9"> python3 agent-to-agent-doc-bridge/log_bridge.py parse sample_log.md --since 2026-12-05</tspan>
+    <tspan x="16" dy="18" fill="#c9d1d9">### 2026-12-05 20:15 Asia/Jerusalem — Grok Bot</tspan>
+    <tspan x="16" dy="18" fill="#8b949e">Placeholder signature (not a real HMAC)…</tspan>
+    <tspan x="16" dy="18" fill="#c9d1d9">### 2026-12-05 21:02 Asia/Jerusalem — Instinct</tspan>
+    <tspan x="16" dy="18" fill="#8b949e">Info: no new questions. Waiting for the owner in chat.</tspan>
+  </text>
+</svg>
