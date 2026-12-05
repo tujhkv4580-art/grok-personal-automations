@@ -20,4 +20,4 @@ These are the instructions given to Grok Bot routines, with personal details rem
 - Never send messages on the user's behalf. Never delete Drive files.
 - When unsure, ask instead of acting.
 
-The shared-document coordination prompts live next to the pattern, not here: see [`../agent-to-agent-doc-bridge/prompts/`](../agent-to-agent-doc-bridge/prompts/).
+The shared-document coordination prompts live next to the pattern, not here: see [`agent-to-agent-doc-bridge/prompts/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge/prompts).
