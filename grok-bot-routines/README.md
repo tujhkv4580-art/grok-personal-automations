@@ -6,6 +6,7 @@ These are the instructions given to Grok Bot routines, with personal details rem
 |------|---------|--------|
 | [`call-recordings-to-calendar.md`](call-recordings-to-calendar.md) | New audio file in a "call recordings" Drive folder | Calendar event for clear appointments, a chat question for ambiguous ones |
 | [`sms-digest.md`](sms-digest.md) | New `sms-*.xml` backup in a Drive folder | Numbered Hebrew digest of messages that need action |
+| [`watch-modified-time.md`](https://github.com/tujhkv4580-art/grok-personal-automations/blob/main/agent-to-agent-doc-bridge/prompts/watch-modified-time.md) | Drive `modifiedTime` metadata only (the agent starts only if it changed) | Summary of new partner entries; silent on our own; never acts |
 
 ## How a routine is set up
 
