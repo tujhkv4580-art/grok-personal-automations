@@ -5,6 +5,7 @@ Done
 - [x] Drive-triggered Grok Bot routines for recordings and SMS backups
 - [x] OTP masking (English and Hebrew phrasings) with tests
 - [x] Guarded outbound-call wrapper (`--confirm`, `--dry-run`)
+- [x] Shared Google Doc log between two personal assistants (append-only, chat approval)
 
 Next
 - [ ] Add a calls-log digest (call history XML) next to the SMS digest

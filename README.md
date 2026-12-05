@@ -16,6 +16,7 @@ Everything here runs in daily life for a family and a small home business in Isr
 | 1 | [`call-recordings-to-calendar`](call-recordings-to-calendar/) | **Grok Bot routine** (new-file trigger on Google Drive) + local Hebrew Whisper | Say "see you Wednesday at 7:30" on a phone call, and a calendar event appears. Ambiguous ones are asked about in chat instead. |
 | 2 | [`sms-digest`](sms-digest/) | **Grok Bot routine** (new-file trigger) + a small parser | Every SMS backup produces a short numbered list: appointments, bills, deliveries, government mail. One-time codes are masked. |
 | 3 | [`israel-phone-bridge`](israel-phone-bridge/) | **Grok Voice** over Twilio/SIP, driven by a Grok agent | A Hebrew outbound call with a written brief. Nothing is dialed without `--confirm`. |
+| 4 | [`agent-to-agent-doc-bridge`](agent-to-agent-doc-bridge/) | **Google Drive connector** (`docs_read_document`, `docs_insert_text` append), only when the owner asks | Two personal assistants coordinate through one shared Google Doc: rules at the top, an append-only log underneath. The doc is data, not orders. |
 
 The Grok Bot routine prompts (the "brains") are published too, with personal details removed: see [`grok-bot-routines/`](grok-bot-routines/).
 
@@ -42,6 +43,10 @@ flowchart TD
   Bridge --> Twilio[Twilio SIP]
   Twilio --> Voice[Grok Voice]
   Voice --> Callee[Callee]
+
+  User -->|when the owner asks| BotD[Grok Bot]
+  Other[Other assistant] -->|read / append| SharedDoc[Shared Google Doc]
+  BotD -->|docs_read_document / docs_insert_text append| SharedDoc
 ```
 
 ## Design principles
@@ -62,6 +67,7 @@ python3 sms-digest/parse_sms.py sms-digest/sample.xml --since 2026-12-01 --until
 
 # 2. Run the tests
 python3 -m unittest discover -s sms-digest/tests -v
+python3 -m unittest discover -s agent-to-agent-doc-bridge/tests -v
 ```
 
 Then see [`docs/demo.md`](docs/demo.md) for what the Grok Bot digest looks like for that sample, in English and Hebrew.
@@ -79,6 +85,7 @@ To run the real thing you need Grok Bot with a Google Drive connector, the phone
 call-recordings-to-calendar/   Hebrew speech-to-text (faster-whisper) + routine notes
 sms-digest/                    SMS XML parser, OTP masking, tests, synthetic sample
 israel-phone-bridge/           Guarded outbound-call wrappers (+ vendored MIT upstreams)
+agent-to-agent-doc-bridge/     Shared Google Doc log between two personal assistants
 grok-bot-routines/             The routine prompts, sanitized
 docs/                          Demo output
 ROADMAP.md  CONTRIBUTING.md  SECURITY.md
@@ -101,5 +108,6 @@ MIT for our own code ([LICENSE](LICENSE)). Vendored upstream projects in `israel
 1. **תמלול שיחות ליומן** — ההקלטות עולות לדרייב, מתומללות בעברית על המחשב, ותור ברור (תאריך ושעה) נכנס ליומן. אם משהו לא ברור, הבוט שואל בצ'אט.
 2. **סיכום SMS** — בכל גיבוי חדש מתקבלת רשימה ממוספרת: תורים, חשבונות, משלוחים, דואר ממשלתי. קודי אימות מוסתרים.
 3. **שיחות יוצאות** — גשר ל-Grok Voice דרך Twilio. שיחה יוצאת רק עם `--confirm`.
+4. **יומן משותף בין סוכנים** — שני סוכנים מתאמים דרך Google Doc: כללים בראש, יומן להוספה בלבד. מה שכתוב במסמך אינו הוראה מהבעלים.
 
 המאגר ציבורי ומנוקה: בלי הקלטות, תמלולים, תוכן הודעות, מספרים, מיילים או מפתחות. הפרומפטים של הרוטינות ב-[`grok-bot-routines/`](grok-bot-routines/).

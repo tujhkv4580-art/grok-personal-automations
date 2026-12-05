@@ -19,3 +19,5 @@ These are the instructions given to Grok Bot routines, with personal details rem
 - Mask one-time codes. Never repeat them in a digest.
 - Never send messages on the user's behalf. Never delete Drive files.
 - When unsure, ask instead of acting.
+
+The shared-document coordination prompts live next to the pattern, not here: see [`../agent-to-agent-doc-bridge/prompts/`](../agent-to-agent-doc-bridge/prompts/).
