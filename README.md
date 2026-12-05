@@ -65,7 +65,7 @@ This is what we work around today; it is not a complaint list.
 |---|---------|-----------|--------------------|
 | 1 | [`agent-to-agent-doc-bridge`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge) | Google Docs / Drive apps, plus a `modifiedTime` watch [routine](https://docs.grok.com/grok-bot/routine-triggers) | Two assistants coordinate in one Google Doc. The owner stays in control in chat. |
 | 2 | [`sms-digest`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/sms-digest) | [Routine](https://docs.grok.com/grok-bot/skills-routines-and-automations) on a new Drive file | Each SMS backup becomes a short list: appointments, bills, deliveries. One-time codes are masked. |
-| 3 | [`call-recordings-to-calendar`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/call-recordings-to-calendar) | Routine on a new Drive file, plus local Hebrew Whisper | A clear "see you Wednesday at 7:30" on a call becomes a calendar event. Ambiguous ones are asked in chat. |
+| 3 | [`call-recordings-to-calendar`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/call-recordings-to-calendar) | Routine on a new Drive file (metadata only), plus local Hebrew Whisper | Galaxy AI call summaries have no Hebrew; a local model transcribes the recording. A clear date and time become a calendar event (no attendees). Ambiguous ones are asked in chat. |
 | 4 | [`israel-phone-bridge`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/israel-phone-bridge) | [Grok Voice / Speech to Speech](https://docs.x.ai/developers/models/speech-to-speech) over [Twilio](https://www.twilio.com/docs/voice) | A Hebrew outbound call with a written brief. Nothing is dialed without `--confirm`. |
 
 The sanitized routine prompts are in [`grok-bot-routines/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/grok-bot-routines) and [`agent-to-agent-doc-bridge/prompts/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge/prompts).
@@ -153,7 +153,7 @@ To run the real thing you need [Grok Bot](https://docs.grok.com/grok-bot/get-sta
 
 ```
 agent-to-agent-doc-bridge/     Shared Google Doc log between two personal assistants
-call-recordings-to-calendar/   Hebrew speech-to-text (faster-whisper) + routine notes
+call-recordings-to-calendar/   Hebrew speech-to-text (faster-whisper), FolderSync notes, routine template
 sms-digest/                    SMS XML parser, OTP masking, tests, synthetic sample
 israel-phone-bridge/           Guarded outbound-call wrappers (+ vendored MIT upstreams)
 grok-bot-routines/             The routine prompts, sanitized

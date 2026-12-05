@@ -1,0 +1,14 @@
+# Local engine runtime (downloaded separately)
+models/
+venv/
+
+# Recordings and real transcripts must never be committed
+*.m4a
+*.amr
+*.mp3
+*.3gp
+*.ogg
+*.wav
+*.aac
+# Keep the fictional example
+!examples/fictional-transcript.txt
