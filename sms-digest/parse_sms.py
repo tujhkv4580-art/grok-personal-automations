@@ -28,23 +28,18 @@ TYPE_LABEL = {
     "6": "queued",
 }
 
-# Common OTP phrasing in English and Hebrew, then 4–8 digits.
-OTP_RE = re.compile(
-    r"(?i)("
-    r"(?:verification\s+code|auth(?:entication)?\s+code|one[-\s]?time\s+(?:code|password|pin)|"
-    r"otp|pin(?:\s*code)?|passcode|security\s+code|"
-    r"your\s+code(?:\s+is)?|code(?:\s+is)?|"
-    r"קוד(?:\s+ה?(?:אימות|כניסה|חד(?: פעמי)?|סודי))?|"
-    r"סיסמה(?:\s+חד(?: פעמית)?)?|"
-    r"קודך"
-    r")"
-    r"\s*(?:is|:|הוא|:)??\s*"
-    r")(\d{4,8})"
+# OTP keywords (English and Hebrew), then up to 30 non-digit characters of filler
+# (for example "is", ":", or the Hebrew "שלך הוא"), then a 4-8 digit code.
+# The code may be written with a dash or space in the middle ("123-456").
+# Privacy over recall: a false positive only hides a number from the digest.
+_KEYWORDS = (
+    r"\b(?:verification|auth(?:entication)?|security|confirmation|login)\s+code\b|"
+    r"\bone[-\s]?time\s+(?:code|password|pin)\b|"
+    r"\b(?:otp|passcode|pin|code)\b|"
+    r"קוד|סיסמ[הת]|קודך"
 )
-
-# Standalone "code 123456" already covered; also mask "123-456" style after those words.
-OTP_DASH_RE = re.compile(
-    r"(?i)((?:verification\s+code|otp|code|קוד(?:\s+ה?אימות)?)\s*(?:is|:|הוא)?\s*)(\d{3}[- ]\d{3,4})"
+OTP_RE = re.compile(
+    r"(?i)((?:" + _KEYWORDS + r")[^\d\n]{0,30}?)(\d{3,4}[- ]\d{3,4}|\d{4,8})"
 )
 
 
@@ -52,8 +47,7 @@ def mask_otp(body: str) -> tuple[str, bool]:
     """Return (masked_body, whether_anything_was_masked)."""
     if not body:
         return body, False
-    masked = OTP_DASH_RE.sub(r"\1[CODE]", body)
-    masked = OTP_RE.sub(r"\1[CODE]", masked)
+    masked = OTP_RE.sub(r"\1[CODE]", body)
     return masked, masked != body
 
 
