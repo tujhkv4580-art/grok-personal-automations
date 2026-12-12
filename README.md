@@ -67,6 +67,7 @@ This is what we work around today; it is not a complaint list.
 | 2 | [`sms-digest`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/sms-digest) | [Routine](https://docs.grok.com/grok-bot/skills-routines-and-automations) on a new Drive file | Each SMS backup becomes a short list: appointments, bills, deliveries. One-time codes are masked. |
 | 3 | [`call-recordings-to-calendar`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/call-recordings-to-calendar) | Routine on a new Drive file (metadata only), plus local Hebrew Whisper | Galaxy AI call summaries have no Hebrew; a local model transcribes the recording. A clear date and time become a calendar event (no attendees). Ambiguous ones are asked in chat. |
 | 4 | [`israel-phone-bridge`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/israel-phone-bridge) | [Grok Voice / Speech to Speech](https://docs.x.ai/developers/models/speech-to-speech) over [Twilio](https://www.twilio.com/docs/voice) | A Hebrew outbound call with a written brief. Nothing is dialed without `--confirm`. |
+| 5 | [`android-agent-bridge`](https://github.com/tujhkv4580-art/android-agent-bridge) (separate repo) | Android accessibility app + signed relay over [Tailscale](https://tailscale.com/kb/1312/serve) | Grok Bot acts inside allowlisted phone apps, with on-phone approval. Tested on a real phone. |
 
 The sanitized routine prompts are in [`grok-bot-routines/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/grok-bot-routines) and [`agent-to-agent-doc-bridge/prompts/`](https://github.com/tujhkv4580-art/grok-personal-automations/tree/main/agent-to-agent-doc-bridge/prompts).
 
@@ -146,7 +147,7 @@ To run the real thing you need [Grok Bot](https://docs.grok.com/grok-bot/get-sta
 
 ## Related projects
 
-- **[android-agent-bridge](https://github.com/tujhkv4580-art/android-agent-bridge)**: the next step after the SMS digest. SMS reaches the bot in real time, and the bot can act inside allowlisted phone apps, with on-phone approval for anything that changes state *(early scaffold)*.
+- **[android-agent-bridge](https://github.com/tujhkv4580-art/android-agent-bridge)** ([release v0.2.0-nosms](https://github.com/tujhkv4580-art/android-agent-bridge/releases/tag/v0.2.0-nosms)): Grok Bot reads the screen and taps, types or scrolls inside allowlisted apps on a real Samsung phone, over a private Tailscale network that also works on cellular. Commands are HMAC-signed, a kill switch is on by default, and anything that books, cancels, pays or sends needs an on-phone Approve. **Tested end to end on a real device**; this build has no SMS or call permissions. Setup: [English](https://github.com/tujhkv4580-art/android-agent-bridge/blob/main/docs/SETUP.md), [Hebrew](https://github.com/tujhkv4580-art/android-agent-bridge/blob/main/docs/SETUP.he.md).
 - **[hebrew-agent-toolkit](https://github.com/tujhkv4580-art/hebrew-agent-toolkit)**: the OTP masking, Israeli phone and Hebrew date helpers as a small tested Python package.
 
 ## Repository map
